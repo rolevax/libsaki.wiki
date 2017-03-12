@@ -77,10 +77,10 @@ The most frequently called method might be `T34::id34()`, which simply returns t
 T34 t = 3_m;
 int ti = t.id34(); // now "ti" equals to 2
 ```
-The underlying idea of representing tiles by integers is to use those integers directly as array indices to facilitate container operations. Since there are only 34 kinds of tiles, using more complex data structures, such as a tree, can be considered an over-design which cost too many unnecessary pointers. The continuous integer representation make it possible to access elements in a tile container with constant time and also allows iterating across the container. 
+The underlying idea of representing tiles by integers is to use those integers directly as array indices to facilitate container operations. Since there are only 34 kinds of tiles, using more complex data structures, such as a tree, can be considered an over-design which costs too many unnecessary pointers. The continuous integer representation make it possible to access elements in a tile container with constant time and also allows iterating across the container. 
 Within the project, we frequently use the name `ti` the denote such a tile index. 
 
-The most of the methods of `T34` are trivial and have short definition, so reading the code directly can be the fastest way to understand what they do. Here let's highlight some "weird" ones:
+Most methods of `T34` are trivial and have short definitions, so reading the code directly can be the fastest way to understand what they do. Here let's highlight some "weird" ones:
 
 - The operator `%`: expression `t1 % t2` checks if `t2` is the dora indicated by `t1`. Here the `%` sign is used since the indicator-dora relation is circularly periodic, just like the mod operation. 
 - The operator `|`: expression `t1 | t2` checks if the operands are neighbors, in order. 8m and 9m are neighbors. 9m and 1m are not neighbors. 9m and 1p are not neighbors. 
@@ -91,13 +91,13 @@ BTW, we always use the term *indicator* to mean the dora-indicator(ドラ表示�
 
 ### T37 
 
-`T37` is the tile class strictly distinguish red and black tiles. 
+`T37` is the tile class strictly distinguishes red and black tiles. 
 `T37` publicly inherits `T34`, however, neither of them contains any virtual method, even the destructor. 
-The idea under this design is to encourage passing `T34` as values without considering the cost: actually it's just an `int`. We never use a pointer a reference to a `T34`. A `T34` object is treated immutable, as all of its member method (except assignment) is declared as `const`. The client code of `T34` should be aware of that `T34` is only a integer wrapper and contains no virtual table. Besides, although `T37` is-a `T34`, we don't expect any dynamic binding behavior since that really causes a lot of logical trouble: `T34` and `T37` should always be carefully compared and chosen before being used. 
+The idea under this design is to encourage passing `T34` as values without considering the cost: actually it's just an `int`. We never use a pointer or a reference to a `T34`. A `T34` object is treated immutable, as all of its member method (except assignment) is declared as `const`. The client code of `T34` should be aware of that `T34` is just an integer wrapper and contains no virtual table. Besides, although `T37` is-a `T34`, we don't expect any dynamic binding behavior since that really causes a lot of logical trouble: `T34` and `T37` should always be carefully compared and chosen before being used. 
 
 The constructors of `T37` is similar to those `T34`'s, except that some of them may take an extra parameter to tell whether the tile should be an akadora. 
 
-Here we have one important point to note: we don't have a `T37` constructor which receives a `T34` as parameter. This design is deliberately made: we need `T34` -> `T37` conversion to be inconvenient as this is really dangerous operation in many cases: it causes a lot of character skills' logic bug. Whenever a `T34` needs to be converted to a `T37`, think again, be sure of what you are doing, and use the `T37(t34.id34())` form. 
+Here we have one important point to note: we don't have a `T37` constructor which receives a `T34` as parameter. This design is deliberately made: we need `T34` -> `T37` conversion to be inconvenient as this is really a dangerous operation in many cases: it causes a lot of logic bugs since you are blindly assuming that there is no akadora. Whenever a `T34` needs to be converted to a `T37`, think again, be sure of what you are doing, and use the `T37(t34.id34())` form. 
 
 On the contrary, `T37` -> `T34` conversion is relatively safe, and we can just do that by the C++ object slicing. 
 
