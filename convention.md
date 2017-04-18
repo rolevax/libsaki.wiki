@@ -13,7 +13,9 @@
 
 ## General
 
-- Zero-warning is required under debug build. (Unused variable warning is allowed under release build)
+- Zero-warning is required under debug build.
+  - Unused variable warning is allowed under release build
+  - Warnings caused by bugs are allowed in any build mode (such as http://stackoverflow.com/a/33306000)
 - Basically the high level readability and the development efficiency is considered more important, 
   and the low level optimizations should only be taken to critical performance problems. 
 - Stateless modeling is usually preferred than stateful modeling. 
@@ -42,7 +44,7 @@
 - Most of the binary operators, except `::`, `.`, `->`, `.*`, `->*`, `()`, `[]`, `(cast)`, 
   should be surrounded with spaces.
 - Unary operators are stuck to their operands without spaces, 
-  unless in some common practice as `while (i --> 0)`
+  unless in some idioms like `while (i --> 0)`
 - Semicolons are stuck to the statement without spaces. 
 - All token succeeds `{` in the same line should be prefixed by a space. 
 - All token precedes `}` in the same line should be suffixed by a space. 
@@ -79,7 +81,7 @@
 - No user defined exception
 - No `goto`
 - No `std::shared_ptr`
-- No C++14 and c++17 (for portability)
+- No C++14 and C++17 (for portability)
 
 ## Think Again's
 
@@ -138,7 +140,6 @@
 - No non-ASCII character, even in string literals and comments
 - One line should not be too long. Less than 80 characters is good, and 110 characters is the hard limit.
 - Use only `//` for explaining comments. `/* */` is used for debugging. 
-
 
 
 
