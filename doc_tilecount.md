@@ -15,8 +15,8 @@ The element values of `c` and `mAka5s` typically range in 0 ~ 4. Although using 
 | :--------------------------------- | :------------------------------------------------------ |
 | `TileCount()`                      | An empty set with no tile                               |
 | `TileCount(AkadoraCount)`          | A set of 136 tiles with specified akadora configuration |
-| `TileCount(std::initializer_list)` | A set specified tiles                                   |
-| `TileCount(std::vector)`           | A set specified tiles                                   |
+| `TileCount(std::initializer_list)` | A set of specified tiles                                |
+| `TileCount(std::vector)`           | A set of specified tiles                                |
 
 ## Counting and Modifying
 
