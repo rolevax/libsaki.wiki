@@ -7,8 +7,8 @@ of the Pancake Mahjong core library, *Libsaki*.
 
 ## Usage
 
-Either [`mjpancake-client`](https://github.com/mjpancake/mjpancake-client)
-or [`mjpancake-server`](https://github.com/mjpancake/mjpancake-server)
+Either [the Pancake Mahjong Client](https://github.com/mjpancake/mjpancake)
+or [its server](https://github.com/mjpancake/hisa)
 can be a sample use case of Libsaki. 
 
 
