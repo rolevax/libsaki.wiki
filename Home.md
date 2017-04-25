@@ -16,16 +16,15 @@ can be a sample use case of Libsaki.
 ## Design Philo♂sophy
 
 - Strictly follow the original comics
-    - Balance of skills can be sacrificed to preserve the difference in power
-    - Skill specification should be based on story facts, and assumptions should be avoided as possible
-    - Magnitude of skill effects should be based on statistics and analytics
-    - No simplification of the skills' usage should be applied to feed the newbies
+    - Implement the skills as-is and do not care about balance
+    - Base on story facts and minimize assumption
+    - Base on statistics and analytics and minimize "feel"
+    - Base on ought-to-be and avoid overfitting
 - Skill precedence handling rules:
     - Follow all the known precedence
     - Take an intersectional result whenever such a result exists
     - More restrictive and less flexible skills have higher precedence
     - For all the fuzzy cases, leave it random or undefined
-
 
 
 
