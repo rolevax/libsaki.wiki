@@ -36,7 +36,21 @@ number-5 tiles when we transfer them from or to a set.
 ## Step Calculation
 
 Within the project, we use the term *step* to mean *shanten-number*. 
-The number 4, 7, and 13 describes winning hand form of the 4-meld type, the 7-pair type, and the 13-orphan type respectively. 
+We have separated method to calculate different types of steps.
+
+| Prototype            | Explanation |
+| :------------------- | :---------- |
+| `step4(int barkCt)`  | 4-melds shanten number with specified bark count |
+| `step7()`            | 7-pairs shanten number |
+| `step13()`           | 13-orphans shanten number |
+| `step(int barkCt)`   | min(step4, step7, step13) |
+| `step7Gb()`          | 7-pairs shanten number allowing duplicate pairs |
+| `stepGb(int barkCt)` | min(step4, step7Gb, step13) |
+
+Within this project, we use the term *bark* to mean a meld call (chii, pon, daiminkan, ankan, kakan), 
+and the word "call" is avoided since it confuses as it can also mean a function call.  
+
+Those step-methods can return 0 to mean formal ready hands or -1 to mean formal winning hands. 
 
 (TODO)
 
