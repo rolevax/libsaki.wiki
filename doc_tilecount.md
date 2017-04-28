@@ -25,7 +25,7 @@ Other methods prefixed by `ct` is also pretty trivial.
 The `ct(T34)` summarizes black and red number-5 tiles and `ct(const T37 &)` strictly
 distinguishes them. 
 For example, if there are 055p in the set, `ct(T34(Suit::P, 5))` returns 3
-and `ct(T37(Suit::P, 5))` returns 1. 
+and `ct(T37(Suit::P, 5))` returns 2. 
 
 The `inc(const T37 &t, int delta)` method puts or removes tiles from the set. 
 A positive `delta` increases the number of `t`, and a negative `delta` decreases it. 
