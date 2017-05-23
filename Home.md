@@ -18,7 +18,7 @@ can be a sample use case of Libsaki.
 - Strictly follow the original comics
     - Implement the skills as-is and do not care about balance
     - Base on story facts and minimize assumption
-    - Base on statistics and analytics and minimize "feel"
+    - Base on statistics and analytics and minimize "feel-like"
     - Base on ought-to-be and avoid overfitting
 - Skill precedence handling rules:
     - Follow all the known precedence
